@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог</title>
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="logo" href="/">🛒 Магазин</a>
+    <nav>
+      <a href="/pages/shop.html" class="active">Каталог</a>
+      <a href="/pages/basket.html" id="nav-basket" class="hidden">Корзина</a>
+      <a href="/pages/admin.html" id="nav-admin"  class="hidden">Админ</a>
+    </nav>
+    <div class="nav-user">
+      <span id="nav-username"></span>
+      <button id="btn-logout" class="btn-sm hidden">Выйти</button>
+    </div>
+  </header>
+
+  <main class="shop-layout">
+
+    <!-- Боковая панель: категории -->
+    <aside class="sidebar">
+      <h3>Категории</h3>
+      <ul id="category-list">
+        <li><button class="cat-btn active" data-id="">Все</button></li>
+      </ul>
+    </aside>
+
+    <!-- Контент: поиск + сетка товаров -->
+    <section class="products-area">
+      <div class="toolbar">
+        <input id="search-input" type="text" placeholder="Поиск товаров…" />
+      </div>
+      <div id="product-grid" class="product-grid">
+        <p class="muted">Загрузка…</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/shop.js"></script>
+</body>
+</html>

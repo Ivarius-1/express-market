@@ -1,0 +1,139 @@
+/* ════════════════════════════════════════════════
+   Панель администратора
+════════════════════════════════════════════════ */
+.admin-page {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* ── Секция (категории / товары) ─────────────── */
+.admin-section h2 {
+  font-size: 1.2rem;
+  padding-bottom: .5rem;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+/* ── Форма «одной строкой» (категории) ──────── */
+.inline-form {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.inline-form input {
+  flex: 1;
+  min-width: 180px;
+  padding: .55rem .8rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .9rem;
+  outline: none;
+}
+.inline-form input:focus { border-color: var(--accent); }
+
+/* ── Список тегов ────────────────────────────── */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  list-style: none;
+}
+.tag-list li {
+  background: #eef2ff;
+  color: var(--accent);
+  font-size: .85rem;
+  padding: .3rem .85rem;
+  border-radius: 20px;
+  border: 1px solid #c7d2fe;
+}
+
+/* ── Форма товара ────────────────────────────── */
+.product-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Заголовок формы — на всю ширину */
+.product-form h3 {
+  grid-column: 1 / -1;
+  font-size: .95rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.product-form label {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  font-size: .83rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.product-form input,
+.product-form textarea,
+.product-form select {
+  width: 100%;
+  padding: .55rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: .9rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--card);
+  outline: none;
+}
+.product-form input:focus,
+.product-form textarea:focus,
+.product-form select:focus { border-color: var(--accent); }
+
+/* Textarea описания и блок кнопок — на всю ширину */
+.product-form label:nth-child(3),
+.product-form .form-actions {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+/* ── Таблица товаров ─────────────────────────── */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  font-size: .88rem;
+}
+.admin-table th,
+.admin-table td {
+  padding: .65rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.admin-table th { background: var(--bg); color: var(--muted); font-weight: 600; }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: #f8fafc; }
+
+.action-btns { display: flex; gap: .4rem; }
+
+/* ── Адаптив ─────────────────────────────────── */
+@media (max-width: 680px) {
+  .product-form { grid-template-columns: 1fr; }
+  .product-form label:nth-child(3),
+  .product-form .form-actions { grid-column: 1; }
+}
