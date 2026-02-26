@@ -10,7 +10,10 @@ export class refreshController{
                 return res.status(401).json({message:'Token not found'})
             }
 
-            const payload = await jwt.veryfy(refreshToken, process.env.REFRESH_TOKEN)
+            const payload = jwt.verify(refreshToken, process.env.REFRESH_TOKEN as string) as {
+                userId: number,
+                tokenId: string
+            }
 
             const {userId, tokenId} = payload
 
@@ -22,8 +25,8 @@ export class refreshController{
                 {
                     id: userId
                 },
-                process.env.ACCESS_SECRET,
-                {expiresIn:process.env.ACCESS_EXPIRES}
+                process.env.ACCESS_SECRET as string,
+                {expiresIn:process.env.ACCESS_EXPIRES} as jwt.SignOptions
             )
 
             res.cookie('accessToken', accessToken,{
